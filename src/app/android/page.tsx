@@ -108,7 +108,7 @@ export default function AndroidPage() {
   const url = `${SITE_URL}${ANDROID_PATH}`;
   const faqs = faqsFor(apk);
   const facts = [
-    { label: "Version", value: apk.version },
+    { label: "Version", value: `${apk.version} (${apk.versionCode})` },
     { label: "Updated", value: formatReleaseDate(apk.updated) },
     { label: "File size", value: apkSize(apk) },
     { label: "Works on", value: androidRequirement(apk) },
@@ -199,7 +199,7 @@ export default function AndroidPage() {
                     Download APK
                   </a>
                   <span className="text-sm text-muted">
-                    Version {apk.version} · {apkSize(apk)} · {androidRequirement(apk)}
+                    Version {apk.version} ({apk.versionCode}) · {apkSize(apk)} · {androidRequirement(apk)}
                   </span>
                 </div>
               </article>
